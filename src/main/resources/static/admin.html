@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-KE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration | Homes</title>
+<meta name="theme-color" content="#F3EFE6">
+<link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+<link rel="stylesheet" href="/css/reset.css">
+<link rel="stylesheet" href="/css/variables.css">
+<link rel="stylesheet" href="/css/global.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/pages.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<header class="site-header"><div class="container site-header__inner">
+<a href="/" class="brand"><img src="/assets/images/logo.svg" alt="" width="34" height="34"><span class="brand__name">Homes</span></a>
+<nav class="site-nav site-nav--admin"><a href="/">Explore homes</a><a href="/my-listings.html">My listings</a><button class="button button--quiet button--small" data-sign-out>Sign out</button></nav>
+</div></header>
+<main class="container admin-page" id="main-content">
+<header class="admin-heading"><p class="eyebrow">Homes operations</p><h1>Administration</h1><p>Manage accounts, listing moderation and platform activity.</p></header>
+<p id="admin-status" class="auth-status" role="status" aria-live="polite"></p>
+<section class="admin-stats" id="admin-stats" aria-label="Platform overview"><p>Loading platform overview…</p></section>
+<section class="admin-section">
+<div class="admin-section__heading"><div><p class="eyebrow">Accounts</p><h2>User management</h2></div><button class="button button--quiet button--small" id="refresh-users">Refresh</button></div>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>User</th><th>Contact</th><th>Roles</th><th>Status</th><th>Actions</th></tr></thead><tbody id="admin-users"><tr><td colspan="5">Loading users…</td></tr></tbody></table></div>
+<div class="admin-pagination"><button class="button button--quiet button--small" id="users-prev">Previous</button><span id="users-page">Page 1</span><button class="button button--quiet button--small" id="users-next">Next</button></div>
+</section>
+<section class="admin-section">
+<div class="admin-section__heading"><div><p class="eyebrow">Listings</p><h2>Property moderation</h2></div><button class="button button--quiet button--small" id="refresh-properties">Refresh</button></div>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Property</th><th>Location</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody id="admin-properties"><tr><td colspan="5">Loading properties…</td></tr></tbody></table></div>
+<div class="admin-pagination"><button class="button button--quiet button--small" id="properties-prev">Previous</button><span id="properties-page">Page 1</span><button class="button button--quiet button--small" id="properties-next">Next</button></div>
+</section>
+</main>
+<script type="module" src="/js/app.js"></script>
+<script type="module" src="/js/pages/admin.js"></script>
+</body></html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /my-listings.html
+Disallow: /create-property.html
+Disallow: /inbox.html
+Disallow: /saved.html

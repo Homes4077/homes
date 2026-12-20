@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en-KE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property details | Homes</title>
+    <meta name="description" content="View photographs, details, location and listing information for a home on Homes.">
+    <meta name="theme-color" content="#F3EFE6">
+    <meta name="color-scheme" content="light">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Homes">
+    <meta property="og:title" content="Property details | Homes">
+    <meta property="og:description" content="View photographs, details, location and listing information for a home on Homes.">
+    <meta property="og:image" content="/assets/images/og-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a href="/" class="brand" aria-label="Homes, go to the home page">
+            <img src="/assets/images/logo.svg" alt="" width="34" height="34">
+            <span class="brand__name">Homes</span>
+        </a>
+
+        <button type="button" class="nav-toggle" data-nav-toggle
+                aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+
+        <nav id="site-nav" class="site-nav" aria-label="Main" data-open="false">
+            <ul class="nav-links">
+                <li><a href="/properties.html" aria-current="page">Explore homes</a></li>
+                <li><a href="/properties.html?listingType=RENT">Rent</a></li>
+                <li><a href="/properties.html?listingType=SALE">Buy</a></li>
+                <li data-when="member" hidden><a href="/saved.html">Saved</a></li>
+                <li data-when="member" hidden><a href="/inbox.html">Inbox</a></li>
+                <li data-when="host" hidden><a href="/my-listings.html">My listings</a></li>
+                <li data-when="admin" hidden><a href="/admin.html">Administration</a></li>
+                <li data-when="host" hidden><a href="/create-property.html">List a home</a></li>
+            </ul>
+
+            <div class="site-nav__account">
+                <div class="nav-account" data-when="guest">
+                    <a href="/login.html" class="nav-account__signin">Sign in</a>
+                    <a href="/register.html" class="button button--small">Create account</a>
+                </div>
+
+                <div class="nav-account" data-when="member" hidden>
+                    <span class="nav-account__user">Signed in as <strong data-user-name>you</strong></span>
+                    <button type="button" class="button button--quiet button--small" data-sign-out>Sign out</button>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main id="main-content" tabindex="-1">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="/">Home</a></li>
+                <li><a href="/properties.html">Explore homes</a></li>
+                <li aria-current="page" id="crumb-title">Property</li>
+            </ol>
+        </nav>
+
+        <p id="property-status" class="page-status" role="status" aria-live="polite">Loading this home...</p>
+
+        <div id="property-view" hidden>
+            <header class="property-head">
+                <p class="property-head__tags">
+                    <span id="property-listing" class="tag"></span>
+                    <span id="property-type" class="eyebrow"></span>
+                    <span id="property-state" class="tag tag--muted" hidden></span>
+                </p>
+                <h1 id="property-title"></h1>
+                <p id="property-location" class="property-head__location"></p>
+            </header>
+
+            <div class="property-layout">
+                <div class="property-layout__main">
+                    <section class="gallery" id="property-gallery" aria-label="Photographs"></section>
+
+                    <section class="prose" aria-labelledby="about-title">
+                        <h2 id="about-title">About this home</h2>
+                        <p id="property-description" class="prose__body"></p>
+                    </section>
+
+                    <section class="facts-section" aria-labelledby="facts-title">
+                        <h2 id="facts-title">Details</h2>
+                        <dl id="property-facts" class="facts"></dl>
+                    </section>
+
+                    <section class="location-section" aria-labelledby="location-title">
+                        <h2 id="location-title">Location</h2>
+                        <p id="property-address" class="location-section__address"></p>
+                        <div id="property-map" class="map" role="img" aria-label="Map showing the approximate location of this home" hidden></div>
+                        <p id="property-map-fallback" class="location-section__links" hidden>
+                            <a id="property-maps-link" href="#" target="_blank" rel="noopener noreferrer">Open this location in Google Maps</a>
+                            <span class="hint">The map pin is approximate and shows the general area.</span>
+                        </p>
+                    </section>
+
+                    <section class="videos" id="property-videos" aria-labelledby="videos-title" hidden>
+                        <h2 id="videos-title">Video tours</h2>
+                        <div id="property-video-list" class="videos__list"></div>
+                    </section>
+
+                    <section class="report" aria-labelledby="report-title">
+                        <details class="report__details">
+                            <summary id="report-title">Report this listing</summary>
+                            <form id="report-form" class="report__form">
+                                <p class="hint">Reports go to the Homes team for review. Tell us what is wrong and we will look into it.</p>
+                                <div class="field">
+                                    <label for="report-category">Reason</label>
+                                    <select id="report-category" name="category">
+                                        <option value="MISLEADING_INFORMATION">Information is misleading</option>
+                                        <option value="FRAUD">Suspected fraud or scam</option>
+                                        <option value="DUPLICATE">Duplicate listing</option>
+                                        <option value="UNAVAILABLE">Home is no longer available</option>
+                                        <option value="OTHER">Something else</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="report-details">What should we check?</label>
+                                    <textarea id="report-details" name="details" rows="4" maxlength="2000" required></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="button button--secondary">Send report</button>
+                                    <p id="report-status" class="form-status" role="status"></p>
+                                </div>
+                            </form>
+                        </details>
+                    </section>
+                </div>
+
+                <aside class="property-layout__aside" aria-label="Contact about this home">
+                    <div class="panel panel--sticky">
+                        <p id="property-price" class="price"></p>
+
+                        <button type="button" id="property-save" class="button button--secondary button--block" aria-pressed="false" hidden>Save this home</button>
+
+                        <div id="guest-prompt" class="guest-prompt" hidden>
+                            <p>Sign in to send an enquiry, request a viewing or save this home.</p>
+                            <a id="guest-signin" class="button button--block" href="/login.html">Sign in to continue</a>
+                            <p class="hint">New to Homes? <a href="/register.html">Create an account</a></p>
+                        </div>
+
+                        <div id="contact-tools" hidden>
+                            <form id="enquiry-form" class="contact-form" novalidate>
+                                <h2>Send an enquiry</h2>
+                                <div class="field">
+                                    <label for="enquiry-message">Message to the owner</label>
+                                    <textarea id="enquiry-message" name="message" rows="4" maxlength="2000"
+                                              placeholder="Is the home still available? When can I see it?"></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="button button--block">Send enquiry</button>
+                                    <p id="enquiry-status" class="form-status" role="status"></p>
+                                </div>
+                            </form>
+
+                            <form id="viewing-form" class="contact-form" novalidate>
+                                <h2>Request a viewing</h2>
+                                <div class="field">
+                                    <label for="viewing-date">Preferred date and time</label>
+                                    <input type="datetime-local" id="viewing-date" name="requestedFor" required>
+                                </div>
+                                <div class="field">
+                                    <label for="viewing-message">Note for the owner <span class="hint">(optional)</span></label>
+                                    <textarea id="viewing-message" name="message" rows="3" maxlength="1000"></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="button button--secondary button--block">Request viewing</button>
+                                    <p id="viewing-status" class="form-status" role="status"></p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <dialog id="photo-dialog" class="lightbox" aria-label="Photograph viewer">
+        <div class="lightbox__bar">
+            <p id="photo-dialog-counter" class="lightbox__counter" aria-live="polite"></p>
+            <button type="button" id="photo-dialog-close" class="icon-button" aria-label="Close photograph viewer">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+        </div>
+        <div class="lightbox__stage">
+            <button type="button" id="photo-dialog-prev" class="icon-button lightbox__nav" aria-label="Previous photograph">
+                <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M15 5.5 8.5 12l6.5 6.5"/></svg>
+            </button>
+            <img id="photo-dialog-image" alt="" src="data:,">
+            <button type="button" id="photo-dialog-next" class="icon-button lightbox__nav" aria-label="Next photograph">
+                <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>
+            </button>
+        </div>
+    </dialog>
+</main>
+
+<footer class="site-footer">
+    <div class="container site-footer__grid">
+        <div class="site-footer__brand">
+            <a href="/" class="brand">
+                <img src="/assets/images/logo.svg" alt="" width="30" height="30">
+                <span class="brand__name">Homes</span>
+            </a>
+            <p>Find the home that fits your life. Rental and sale listings across Kenya, with the details you need before you visit.</p>
+        </div>
+
+        <nav aria-labelledby="footer-explore">
+            <h2 class="footer-heading" id="footer-explore">Explore</h2>
+            <ul class="footer-links">
+                <li><a href="/properties.html?listingType=RENT">Homes for rent</a></li>
+                <li><a href="/properties.html?listingType=SALE">Homes for sale</a></li>
+                <li><a href="/properties.html">All homes</a></li>
+            </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-account">
+            <h2 class="footer-heading" id="footer-account">Account</h2>
+            <ul class="footer-links">
+                <li data-when="guest"><a href="/login.html">Sign in</a></li>
+                <li data-when="guest"><a href="/register.html">Create account</a></li>
+                <li data-when="member" hidden><a href="/saved.html">Saved homes</a></li>
+                <li data-when="member" hidden><a href="/inbox.html">Inbox</a></li>
+            </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-legal">
+            <h2 class="footer-heading" id="footer-legal">Legal</h2>
+            <ul class="footer-links">
+                <li><a href="/privacy.html">Privacy policy</a></li>
+                <li><a href="/terms.html">Terms of use</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="container site-footer__bottom">
+        <p>&copy; <span data-current-year>2026</span> Homes. All rights reserved.</p>
+        <p>Listings are published by owners and agents. Verify a home in person before you pay anything.</p>
+    </div>
+</footer>
+
+<script type="module" src="/js/app.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<script type="module" src="/js/pages/property-detail.js"></script>
+
+</body>
+</html>

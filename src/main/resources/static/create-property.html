@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en-KE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List a home | Homes</title>
+    <meta name="description" content="Create and publish a rental or sale listing on Homes.">
+    <meta name="theme-color" content="#F3EFE6">
+    <meta name="color-scheme" content="light">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Homes">
+    <meta property="og:title" content="List a home | Homes">
+    <meta property="og:description" content="Create and publish a rental or sale listing on Homes.">
+    <meta property="og:image" content="/assets/images/og-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a href="/" class="brand" aria-label="Homes, go to the home page">
+            <img src="/assets/images/logo.svg" alt="" width="34" height="34">
+            <span class="brand__name">Homes</span>
+        </a>
+
+        <button type="button" class="nav-toggle" data-nav-toggle
+                aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+
+        <nav id="site-nav" class="site-nav" aria-label="Main" data-open="false">
+            <ul class="nav-links">
+                <li><a href="/properties.html">Explore homes</a></li>
+                <li><a href="/properties.html?listingType=RENT">Rent</a></li>
+                <li><a href="/properties.html?listingType=SALE">Buy</a></li>
+                <li data-when="member" hidden><a href="/saved.html">Saved</a></li>
+                <li data-when="member" hidden><a href="/inbox.html">Inbox</a></li>
+                <li data-when="host" hidden><a href="/my-listings.html">My listings</a></li>
+                <li data-when="admin" hidden><a href="/admin.html">Administration</a></li>
+                <li data-when="host" hidden><a href="/create-property.html" aria-current="page">List a home</a></li>
+            </ul>
+
+            <div class="site-nav__account">
+                <div class="nav-account" data-when="guest">
+                    <a href="/login.html" class="nav-account__signin">Sign in</a>
+                    <a href="/register.html" class="button button--small">Create account</a>
+                </div>
+
+                <div class="nav-account" data-when="member" hidden>
+                    <span class="nav-account__user">Signed in as <strong data-user-name>you</strong></span>
+                    <button type="button" class="button button--quiet button--small" data-sign-out>Sign out</button>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+<main id="main-content" tabindex="-1">
+<div class="create-property-page">
+
+    <div class="container">
+
+        <section class="page-heading">
+            <p class="eyebrow">For property owners and agents</p>
+
+            <h1>List your property.</h1>
+
+            <p>
+                Share the details of your property and help someone
+                find a place that feels right.
+            </p>
+        </section>
+
+        <form id="create-property-form" class="create-property-form">
+
+            <!-- Basic information -->
+            <section class="form-section">
+
+                <div class="form-section__heading">
+                    <p class="eyebrow">01 / Overview</p>
+                    <h2>Tell us about the home</h2>
+                    <p>Start with the essential details.</p>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="search-field form-field--full">
+                        <label for="property-title">Property title</label>
+                        <input
+                                type="text"
+                                id="property-title"
+                                name="title"
+                                maxlength="200"
+                                placeholder="e.g. Modern two-bedroom apartment"
+                                required
+                        >
+                    </div>
+
+                    <div class="search-field">
+                        <label for="property-listing-type">Listing type</label>
+                        <select id="property-listing-type" name="listingType" required>
+                            <option value="">Select listing type</option>
+                            <option value="RENT">For rent</option>
+                            <option value="SALE">For sale</option>
+                        </select>
+                    </div>
+
+                    <div class="search-field">
+                        <label for="property-type">Property type</label>
+                        <select id="property-type" name="propertyType" required>
+                            <option value="">Select property type</option>
+                            <option value="SINGLE_ROOM">Single room</option>
+                            <option value="DOUBLE_ROOM">Double room</option>
+                            <option value="BEDSITTER">Bedsitter</option>
+                            <option value="STUDIO">Studio</option>
+                            <option value="APARTMENT">Apartment</option>
+                            <option value="HOUSE">House</option>
+                            <option value="BUNGALOW">Bungalow</option>
+                            <option value="MAISONETTE">Maisonette</option>
+                            <option value="VILLA">Villa</option>
+                            <option value="LAND">Land</option>
+                            <option value="COMMERCIAL_SPACE">Commercial space</option>
+                        </select>
+                    </div>
+
+                    <div class="search-field">
+                        <label for="property-price">Price (KES)</label>
+                        <input
+                                type="number"
+                                id="property-price"
+                                name="price"
+                                min="1"
+                                step="0.01"
+                                placeholder="e.g. 25000"
+                                required
+                        >
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Property details -->
+            <section class="form-section">
+
+                <div class="form-section__heading">
+                    <p class="eyebrow">02 / Details</p>
+                    <h2>Property details</h2>
+                    <p>Give people a better understanding of the space.</p>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="search-field">
+                        <label for="property-bedrooms">Bedrooms</label>
+                        <input
+                                type="number"
+                                id="property-bedrooms"
+                                name="bedrooms"
+                                min="0"
+                                max="100"
+                                placeholder="e.g. 2"
+                        >
+                    </div>
+
+                    <div class="search-field">
+                        <label for="property-bathrooms">Bathrooms</label>
+                        <input
+                                type="number"
+                                id="property-bathrooms"
+                                name="bathrooms"
+                                min="0"
+                                max="100"
+                                step="0.1"
+                                placeholder="e.g. 2"
+                        >
+                    </div>
+
+                    <div class="search-field form-field--full">
+                        <label for="property-description">Description</label>
+                        <textarea
+                                id="property-description"
+                                name="description"
+                                rows="6"
+                                maxlength="5000"
+                                placeholder="Describe the property, its features and what makes it special..."
+                        ></textarea>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Location -->
+            <section class="form-section">
+
+                <div class="form-section__heading">
+                    <p class="eyebrow">03 / Location</p>
+                    <h2>Where is the property?</h2>
+                    <p>Provide its address and pinpoint its exact location on the map.</p>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="search-field">
+                        <label for="property-county">County</label>
+                        <input
+                                type="text"
+                                id="property-county"
+                                name="county"
+                                maxlength="100"
+                                placeholder="e.g. Kiambu"
+                                required
+                        >
+                    </div>
+
+                    <div class="search-field">
+                        <label for="property-town">Town</label>
+                        <input
+                                type="text"
+                                id="property-town"
+                                name="town"
+                                maxlength="100"
+                                placeholder="e.g. Thika"
+                                required
+                        >
+                    </div>
+
+                    <div class="search-field">
+                        <label for="property-neighbourhood">Neighbourhood</label>
+                        <input
+                                type="text"
+                                id="property-neighbourhood"
+                                name="neighbourhood"
+                                maxlength="150"
+                                placeholder="e.g. Makongeni"
+                        >
+                    </div>
+
+                    <div class="search-field">
+                        <label for="property-street-address">Street address</label>
+                        <input
+                                type="text"
+                                id="property-street-address"
+                                name="streetAddress"
+                                maxlength="255"
+                                placeholder="Building, road or nearby landmark"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="property-map-section">
+
+                    <h3>Pinpoint the property</h3>
+
+                    <p>
+                        Search for an address or area, then move the pin
+                        to the property's exact location.
+                    </p>
+
+                    <div class="search-field">
+                        <label for="map-location-search">Search for a location</label>
+                        <input
+                                type="search"
+                                id="map-location-search"
+                                placeholder="Search a town, street or neighbourhood"
+                                autocomplete="off"
+                        >
+                    </div>
+
+                    <div
+                            id="map-location-suggestions"
+                            class="location-suggestions"
+                            role="listbox"
+                            aria-label="Location suggestions"
+                            hidden
+                    ></div>
+
+                    <div
+                            id="property-location-map"
+                            class="property-location-map" role="region"
+                            aria-label="Map for selecting the property's exact location"
+                    ></div>
+
+                    <p id="map-location-status" class="text-muted">
+                        Select a location on the map.
+                    </p>
+
+                    <input type="hidden" id="property-latitude" name="latitude">
+                    <input type="hidden" id="property-longitude" name="longitude">
+
+                </div>
+
+            </section>
+
+            <!-- Media -->
+            <section class="form-section">
+
+                <div class="form-section__heading">
+                    <p class="eyebrow">04 / Media</p>
+                    <h2>Show people the property</h2>
+                    <p>Photographs and video tours help people explore a property.</p>
+                </div>
+
+                <div class="property-media-upload" id="property-media-upload">
+                    <p class="hint">Save the listing first. Once it exists, you can add photographs and video tours here and publish it.</p>
+                </div>
+
+            </section>
+
+            <div class="create-property-actions">
+                <p id="create-property-status" role="status" aria-live="polite"></p>
+
+                <button type="submit" class="button button-primary">
+                    Create property listing
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="container site-footer__grid">
+        <div class="site-footer__brand">
+            <a href="/" class="brand">
+                <img src="/assets/images/logo.svg" alt="" width="30" height="30">
+                <span class="brand__name">Homes</span>
+            </a>
+            <p>Find the home that fits your life. Rental and sale listings across Kenya, with the details you need before you visit.</p>
+        </div>
+
+        <nav aria-labelledby="footer-explore">
+            <h2 class="footer-heading" id="footer-explore">Explore</h2>
+            <ul class="footer-links">
+                <li><a href="/properties.html?listingType=RENT">Homes for rent</a></li>
+                <li><a href="/properties.html?listingType=SALE">Homes for sale</a></li>
+                <li><a href="/properties.html">All homes</a></li>
+            </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-account">
+            <h2 class="footer-heading" id="footer-account">Account</h2>
+            <ul class="footer-links">
+                <li data-when="guest"><a href="/login.html">Sign in</a></li>
+                <li data-when="guest"><a href="/register.html">Create account</a></li>
+                <li data-when="member" hidden><a href="/saved.html">Saved homes</a></li>
+                <li data-when="member" hidden><a href="/inbox.html">Inbox</a></li>
+            </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-legal">
+            <h2 class="footer-heading" id="footer-legal">Legal</h2>
+            <ul class="footer-links">
+                <li><a href="/privacy.html">Privacy policy</a></li>
+                <li><a href="/terms.html">Terms of use</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="container site-footer__bottom">
+        <p>&copy; <span data-current-year>2026</span> Homes. All rights reserved.</p>
+        <p>Listings are published by owners and agents. Verify a home in person before you pay anything.</p>
+    </div>
+</footer>
+<script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+></script>
+
+<script type="module" src="/js/app.js"></script>
+<script type="module" src="/js/pages/create-property.js"></script>
+
+</body>
+</html>

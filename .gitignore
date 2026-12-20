@@ -1,0 +1,26 @@
+
+# Maven build output
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Local launchers containing credentials
+run-homes.bat
+setup-admin.bat
+run-homes.sh
+setup-admin.sh
+
+# Debug logs
+*.log
+smtp-tls-debug.txt
+
+# Operating system files
+.DS_Store
+Thumbs.db

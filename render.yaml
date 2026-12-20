@@ -1,0 +1,62 @@
+services:
+  - type: web
+    name: homes
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /health
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: homes-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: homes-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: homes-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: homes-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: homes-db
+          property: password
+      - key: HOMES_JWT_SECRET
+        generateValue: true
+      - key: HOMES_ADMIN_EMAIL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: GEOAPIFY_API_KEY
+        sync: false
+      - key: HOMES_MAIL_ENABLED
+        value: "false"
+      - key: HOMES_PUBLIC_BASE_URL
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+
+databases:
+  - name: homes-db
+    databaseName: homes
+    user: homes_app
+    plan: free
+    region: oregon
+    postgresMajorVersion: "18"
