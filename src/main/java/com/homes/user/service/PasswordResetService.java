@@ -3,6 +3,7 @@ package com.homes.user.service;
 import com.homes.user.dto.ResetPasswordRequest;
 import com.homes.user.model.User;
 import com.homes.user.repository.PasswordResetRepository;
+import com.homes.user.repository.MobileRefreshSessionRepository;
 import com.homes.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -32,6 +33,7 @@ public class PasswordResetService {
 
     private final UserRepository userRepository;
     private final PasswordResetRepository resetRepository;
+    private final MobileRefreshSessionRepository mobileRefreshSessionRepository;
     private final PasswordEncoder passwordEncoder;
     private final ObjectProvider<JavaMailSender> mailSenderProvider;
 
@@ -102,6 +104,7 @@ public class PasswordResetService {
             throw new IllegalArgumentException("The password could not be updated. Please request a new reset link.");
         }
         resetRepository.markAllUsed(userId);
+        mobileRefreshSessionRepository.revokeAllForUser(userId);
     }
 
     private String sha256(String value) {
