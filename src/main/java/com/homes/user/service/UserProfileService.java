@@ -5,6 +5,7 @@ import com.homes.user.dto.UserProfileResponse;
 import com.homes.user.model.User;
 import com.homes.user.repository.UserRepository;
 import com.homes.user.repository.PasswordResetRepository;
+import com.homes.user.repository.MobileRefreshSessionRepository;
 import com.homes.user.dto.UpdateProfileRequest;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +27,7 @@ public class UserProfileService {
 
     private final UserRepository userRepository;
     private final PasswordResetRepository passwordResetRepository;
+    private final MobileRefreshSessionRepository mobileRefreshSessionRepository;
     private final PasswordEncoder passwordEncoder;
 
     public UserProfileResponse getProfile(UUID userId) {
@@ -109,6 +111,7 @@ public class UserProfileService {
             throw new ConflictException("Password could not be updated");
         }
         passwordResetRepository.markAllUsed(userId);
+        mobileRefreshSessionRepository.revokeAllForUser(userId);
     }
 
     @Transactional
