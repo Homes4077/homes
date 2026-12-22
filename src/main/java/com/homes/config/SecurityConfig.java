@@ -87,6 +87,9 @@ public class SecurityConfig {
                                 HttpMethod.POST,
                                 "/api/v1/auth/register",
                                 "/api/v1/auth/login",
+                                "/api/v1/auth/mobile/login",
+                                "/api/v1/auth/mobile/refresh",
+                                "/api/v1/auth/mobile/logout",
                                 "/api/v1/auth/forgot-password",
                                 "/api/v1/auth/reset-password"
 
