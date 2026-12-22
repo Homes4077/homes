@@ -9,6 +9,9 @@ import com.homes.user.service.AuthService;
 import com.homes.user.dto.ForgotPasswordRequest;
 import com.homes.user.dto.ResetPasswordRequest;
 import com.homes.user.service.PasswordResetService;
+import com.homes.user.dto.MobileAuthResponse;
+import com.homes.user.dto.MobileRefreshRequest;
+import com.homes.user.service.MobileAuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -29,6 +32,7 @@ public class AuthController {
     private final UserService userService;
     private final AuthService authService;
     private final PasswordResetService passwordResetService;
+    private final MobileAuthService mobileAuthService;
 
     @PostMapping("/register")
     public ResponseEntity<Map<String, Object>> register(
@@ -53,6 +57,25 @@ public class AuthController {
         AuthResponse response = authService.login(request);
 
         return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/mobile/login")
+    public ResponseEntity<MobileAuthResponse> mobileLogin(
+            @Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(mobileAuthService.login(request));
+    }
+
+    @PostMapping("/mobile/refresh")
+    public ResponseEntity<MobileAuthResponse> mobileRefresh(
+            @Valid @RequestBody MobileRefreshRequest request) {
+        return ResponseEntity.ok(mobileAuthService.refresh(request.getRefreshToken()));
+    }
+
+    @PostMapping("/mobile/logout")
+    public ResponseEntity<Void> mobileLogout(
+            @Valid @RequestBody MobileRefreshRequest request) {
+        mobileAuthService.logout(request.getRefreshToken());
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/forgot-password")
